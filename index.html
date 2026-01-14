@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background:#f9f2f5;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .calculator{
+            background: #f9f8f8;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgb(0, 0, 0, 0.3);
+            width: 280px;
+            
+        }
+
+        .display{
+            width:100%;
+            height: 60px;
+            margin-bottom: 20px;
+            text-align: right;
+            border-radius: 10px;
+            background-color: rgb(250, 237, 218);
+            border: none;
+            padding: 15px;
+            font-size: 1.8rem;
+            color: #462a2ac5;
+            box-shadow: inset 0px 2px 3px rgb(0, 0, 0, 0.1);
+        }
+
+        .buttons{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 12px;
+        }
+
+        button{
+            padding: 12px;
+            font-size: 1.1rem;
+            background-color: #fff;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #442a2ac5;
+            box-shadow: 0px 4px 8px rgb(0, 0, 0, 0.25);
+        }
+
+        button:hover{
+            background-color: rgb(250, 217, 230);
+            transform: translateY(-2px);
+        }
+
+        button:active{
+            transform: scale(0.95);
+        }
+
+
+        button.clear{
+            background-color: rgb(227, 216, 202);
+        }
+
+        button.operators{
+            background-color: #f0b7cd;
+        }
+
+        button.equal{
+            background-color: #faa1c5;
+        }
+
+        button.num-0{
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+       
+            <input type="text" class="display" id="display" >
+
+            <div class="buttons">
+                <button class="clear" onclick="clearDisplay()">C</button>
+                <button onclick="toggleSign()">&plusmn;</button>
+                <button onclick="percent()">&percnt;</button>
+                <button class="operators" onclick="appendValue('/')">&divide;</button>
+                <button onclick="appendValue('7')">7</button>
+                <button onclick="appendValue('8')">8</button>
+                <button onclick="appendValue('9')">9</button>
+                <button class="operators" onclick="appendValue('*')">&times;</button>
+                <button onclick="appendValue('4')">4</button>
+                <button onclick="appendValue('5')">5</button>
+                <button onclick="appendValue('6')">6</button>
+                <button class="operators" onclick="appendValue('-')">-</button>
+                <button onclick="appendValue('1')">1</button>
+                <button onclick="appendValue('2')">2</button>
+                <button onclick="appendValue('3')">3</button>
+                <button class="operators" onclick="appendValue('+')">+</button>
+                <button class="num-0" onclick="appendValue('0')">0</button>
+                <button onclick="appendValue('.')">.</button>
+                <button class="equal" onclick="calculate()">=</button>
+                
+            </div>
+    </div>
+
+    <script>
+        let display = document.getElementById("display");
+        function appendValue(value){
+             if(display.value=="Error"){
+                display.value = "";
+                display.value +=value
+             }
+             else{
+                display.value +=value
+             }
+
+            
+        }
+
+        function toggleSign(){
+            if(display.value.startsWith('-')){
+                display.value = display.value.slice(1);
+            } 
+            else{
+                display.value = '-' +display.value;
+            }
+        }
+
+        function percent(){
+            if(display.value){
+                display.value = parseFloat(display.value) / 100;
+            }
+        }
+
+        function clearDisplay(){
+           
+            display.value = ""
+        }
+
+        function calculate(){
+            try {
+                display.value = eval(display.value)
+            } catch  {
+                display.value = "Error"
+            }
+        }
+    </script>
+</body>
+</html>
